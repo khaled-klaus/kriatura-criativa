@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KriaturaCriativa — Logos & Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F5F0E8; --cream-dark: #EDE6D6; --ink: #2D2D2D;
+    --orange: #E05A28; --orange-pale: #FFF0E8; --gray: #888880; --white: #FDFAF5;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%232D2D2D' fill-opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--cream); border-bottom: 2px solid var(--ink); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-stamp { width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .nav-stamp-k { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1; }
+  .nav-stamp-c { font-family: 'DM Sans', sans-serif; font-size: 5px; font-weight: 700; color: var(--ink); letter-spacing: 0.1em; text-transform: uppercase; }
+  .nav-wordmark { display: flex; flex-direction: column; gap: 0; }
+  .nav-word-top { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1; text-transform: uppercase; }
+  .nav-word-bottom { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; color: var(--orange); line-height: 1; text-transform: uppercase; letter-spacing: 0.05em; }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-cta { background: var(--ink); color: var(--white) !important; padding: 8px 20px; border-radius: 4px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--orange) !important; }
+  .nav-admin-btn { background: none; border: 2px solid var(--ink); color: var(--ink); padding: 6px 14px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: all 0.2s; }
+  .nav-admin-btn:hover { background: var(--ink); color: var(--white); }
+
+  /* HERO */
+  .hero { min-height: 100vh; padding-top: 64px; display: flex; align-items: center; position: relative; overflow: hidden; }
+  .hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Bebas Neue', sans-serif; font-size: clamp(120px,20vw,280px); color: var(--ink); opacity: 0.04; white-space: nowrap; pointer-events: none; user-select: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .hero-label { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; padding: 6px 16px; border-radius: 4px; margin-bottom: 24px; }
+  .hero-label-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+  .hero-title { font-family: 'Syne', sans-serif; font-size: clamp(42px,5vw,72px); font-weight: 800; line-height: 1.0; text-transform: uppercase; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 24px; }
+  .hero-title span { color: var(--orange); display: block; }
+  .hero-desc { font-size: 16px; color: #666; max-width: 420px; margin-bottom: 40px; line-height: 1.7; }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--ink); color: var(--white); padding: 14px 32px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; position: relative; }
+  .btn-primary::after { content: ''; position: absolute; bottom: -4px; right: -4px; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 4px; z-index: -1; transition: bottom 0.15s, right 0.15s; }
+  .btn-primary:hover { background: var(--orange); }
+  .btn-primary:hover::after { bottom: -6px; right: -6px; }
+  .btn-secondary { color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
+  .hero-visual { display: flex; flex-direction: column; gap: 16px; }
+  .hero-card { background: var(--white); border: 2px solid var(--ink); border-radius: 8px; padding: 24px; position: relative; }
+  .hero-card::after { content: ''; position: absolute; bottom: -6px; right: -6px; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 8px; background: var(--orange); z-index: -1; }
+  .hero-card-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--orange); margin-bottom: 8px; }
+  .hero-card-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .hero-card-sub { font-size: 13px; color: #888; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-box { background: var(--ink); color: var(--white); padding: 20px; border-radius: 6px; text-align: center; }
+  .stat-box.orange { background: var(--orange); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; }
+  .stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+  /* STRIP */
+  .strip { background: var(--ink); padding: 14px 0; overflow: hidden; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .strip-inner { display: flex; gap: 48px; animation: scroll-strip 20s linear infinite; white-space: nowrap; }
+  .strip-item { display: flex; align-items: center; gap: 16px; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: var(--white); flex-shrink: 0; }
+  .strip-item span { color: var(--orange); font-size: 18px; }
+  @keyframes scroll-strip { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* SECTIONS */
+  .section { max-width: 1100px; margin: 0 auto; padding: 100px 40px; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 60px; gap: 24px; }
+  .section-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em; color: var(--orange); margin-bottom: 12px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(28px,3.5vw,48px); font-weight: 800; text-transform: uppercase; color: var(--ink); line-height: 1; }
+  .section-desc { font-size: 15px; color: #888; max-width: 320px; text-align: right; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+  .service-card { background: var(--white); padding: 40px 32px; border-right: 2px solid var(--ink); transition: background 0.25s; }
+  .service-card:last-child { border-right: none; }
+  .service-card:hover { background: var(--orange-pale); }
+  .service-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--ink); opacity: 0.12; line-height: 1; margin-bottom: 16px; }
+  .service-icon { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 18px; }
+  .service-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); text-transform: uppercase; margin-bottom: 12px; }
+  .service-desc { font-size: 14px; color: #777; line-height: 1.6; }
+
+  /* PROCESS */
+  .process-section { background: var(--ink); padding: 100px 0; }
+  .process-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin-top: 60px; border: 2px solid rgba(255,255,255,0.15); border-radius: 8px; overflow: hidden; }
+  .process-step { padding: 36px 28px; border-right: 2px solid rgba(255,255,255,0.1); }
+  .process-step:last-child { border-right: none; }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--orange); line-height: 1; margin-bottom: 16px; }
+  .step-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--white); text-transform: uppercase; margin-bottom: 10px; }
+  .step-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* PORTFOLIO */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .portfolio-item { border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; position: relative; }
+  .portfolio-item::after { content: ''; position: absolute; bottom: -6px; right: -6px; width: 100%; height: 100%; background: var(--orange); border: 2px solid var(--ink); border-radius: 8px; z-index: -1; transition: bottom 0.2s, right 0.2s; }
+  .portfolio-item:hover::after { bottom: -10px; right: -10px; }
+  .portfolio-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 0.04em; }
+  .portfolio-info { background: var(--white); padding: 16px 20px; border-top: 2px solid var(--ink); }
+  .portfolio-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--orange); margin-bottom: 4px; }
+  .portfolio-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--ink); text-transform: uppercase; }
+  .portfolio-empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #bbb; font-size: 14px; border: 2px dashed #ddd; border-radius: 8px; line-height: 1.7; }
+
+  /* CONTACT SECTION */
+  .contact-section { background: var(--white); border-top: 2px solid var(--ink); }
+  .contact-inner { max-width: 1100px; margin: 0 auto; padding: 100px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-left { position: sticky; top: 90px; }
+  .contact-info-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
+  .contact-card { background: var(--cream); border: 2px solid var(--ink); border-radius: 8px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); transition: all 0.2s; position: relative; }
+  .contact-card::after { content: ''; position: absolute; bottom: -4px; right: -4px; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 8px; background: var(--orange); z-index: -1; transition: bottom 0.15s, right 0.15s; }
+  .contact-card:hover { background: var(--orange); color: var(--white); }
+  .contact-card:hover::after { bottom: -6px; right: -6px; }
+  .contact-card-icon { width: 42px; height: 42px; border: 2px solid currentColor; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .contact-card-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--orange); transition: color 0.2s; }
+  .contact-card:hover .contact-card-label { color: rgba(255,255,255,0.75); }
+  .contact-card-value { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; text-transform: uppercase; margin-top: 2px; }
+  .contact-form-wrap { display: flex; flex-direction: column; gap: 14px; }
+  .contact-form-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); text-transform: uppercase; margin-bottom: 4px; }
+  .contact-form-sub { font-size: 14px; color: #888; margin-bottom: 8px; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cf-field { display: flex; flex-direction: column; gap: 6px; }
+  .cf-field.full { grid-column: 1/-1; }
+  .cf-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); }
+  .cf-field input, .cf-field select, .cf-field textarea { width: 100%; padding: 13px 16px; background: var(--cream); border: 2px solid var(--ink); border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); outline: none; transition: border-color 0.2s, box-shadow 0.2s; resize: vertical; appearance: none; }
+  .cf-field input:focus, .cf-field select:focus, .cf-field textarea:focus { border-color: var(--orange); box-shadow: 3px 3px 0 var(--orange); }
+  .cf-field textarea { min-height: 110px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .service-tag { cursor: pointer; }
+  .service-tag input[type=checkbox] { display: none; }
+  .service-tag-pill { display: inline-block; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); background: var(--cream); transition: all 0.15s; user-select: none; }
+  .service-tag input:checked + .service-tag-pill { background: var(--ink); color: var(--white); }
+  .cf-submit { background: var(--ink); color: var(--white); padding: 16px 32px; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; transition: background 0.2s; position: relative; width: 100%; margin-top: 4px; }
+  .cf-submit::after { content: ''; position: absolute; bottom: -4px; right: -4px; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 6px; background: var(--orange); z-index: -1; transition: bottom 0.15s, right 0.15s; }
+  .cf-submit:hover { background: var(--orange); }
+  .cf-submit:hover::after { bottom: -6px; right: -6px; }
+  .cf-success { display: none; background: var(--cream); border: 2px solid var(--ink); border-radius: 10px; padding: 40px 32px; text-align: center; box-shadow: 6px 6px 0 var(--orange); }
+  .cf-success-icon { font-size: 44px; margin-bottom: 14px; }
+  .cf-success-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); text-transform: uppercase; margin-bottom: 8px; }
+  .cf-success-sub { font-size: 14px; color: #777; line-height: 1.6; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 300; display: flex; align-items: center; gap: 10px; }
+  .wa-label { background: var(--ink); color: var(--white); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 14px; border-radius: 4px; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: all 0.25s; pointer-events: none; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--orange); }
+  .wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
+  .wa-btn { width: 56px; height: 56px; background: #25D366; border-radius: 50%; border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform 0.2s, box-shadow 0.2s; position: relative; flex-shrink: 0; }
+  .wa-btn:hover { transform: translateY(-3px); box-shadow: 4px 7px 0 var(--ink); }
+  .wa-btn svg { width: 28px; height: 28px; fill: white; }
+  .wa-pulse { position: absolute; top: -3px; right: -3px; width: 15px; height: 15px; background: var(--orange); border: 2px solid var(--white); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.35)} }
+
+  /* CTA */
+  .cta-section { background: var(--orange); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .cta-bg { position: absolute; inset: 0; font-family: 'Bebas Neue', sans-serif; font-size: 200px; color: var(--ink); opacity: 0.06; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-title { font-family: 'Syne', sans-serif; font-size: clamp(36px,5vw,64px); font-weight: 800; color: var(--white); text-transform: uppercase; line-height: 1; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .cta-sub { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 40px; }
+  .btn-white { background: var(--white); color: var(--ink); padding: 16px 40px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s, color 0.2s; position: relative; }
+  .btn-white::after { content: ''; position: absolute; bottom: -5px; right: -5px; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); z-index: -1; }
+  .btn-white:hover { background: var(--ink); color: var(--white); }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 60px 40px 32px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; gap: 40px; flex-wrap: wrap; }
+  .footer-stamp { width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .footer-stamp-k { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--white); line-height: 1; }
+  .footer-stamp-c { font-family: 'DM Sans', sans-serif; font-size: 6px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.4); max-width: 200px; line-height: 1.5; }
+  .footer-links-group { display: flex; flex-direction: column; gap: 12px; }
+  .footer-links-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--orange); margin-bottom: 4px; }
+  .footer-links-group a { font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-links-group a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-strip { display: flex; align-items: center; gap: 8px; }
+  .footer-strip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+  .footer-strip-text { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; text-transform: uppercase; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .hero-label{animation:fadeUp .5s ease both}
+  .hero-title{animation:fadeUp .5s .1s ease both}
+  .hero-desc{animation:fadeUp .5s .2s ease both}
+  .hero-actions{animation:fadeUp .5s .3s ease both}
+  .hero-visual{animation:fadeUp .5s .25s ease both}
+
+  
+  
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px); background: var(--ink); color: white; padding: 10px 24px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; z-index: 9999; transition: transform 0.3s; pointer-events: none; border-left: 3px solid var(--orange); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+    .section { padding: 60px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { border-right: none; border-bottom: 2px solid var(--ink); }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; padding: 60px 20px; }
+    .contact-left { position: static; }
+    .cf-row { grid-template-columns: 1fr; }
+    .admin-body { grid-template-columns: 1fr; }
+    .admin-form-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); max-height: 50vh; }
+  }
+  @media (max-width: 480px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-stamp">
+      <div class="nav-stamp-k">K</div>
+      <div class="nav-stamp-c">KC</div>
+    </div>
+    <div class="nav-wordmark">
+      <div class="nav-word-top">Kriatura</div>
+      <div class="nav-word-bottom">Criativa</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="https://wa.me/5581992943055" class="nav-cta">Fale conosco</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-label"><div class="hero-label-dot"></div>Design que faz diferença</div>
+      <h1 class="hero-title">Sua marca<br><span>do jeito</span>certo</h1>
+      <p class="hero-desc">Logos, posts e identidade visual para marcas que querem se destacar de verdade. Design com personalidade, entregue com agilidade.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5581992943055" class="btn-primary">Solicitar orçamento</a>
+        <a href="#portfolio" class="btn-secondary">Ver portfólio →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-label">Projeto recente</div>
+        <div class="hero-card-title">Identidade Visual Completa</div>
+        <div class="hero-card-sub">Logo + paleta + tipografia + posts</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-num">150+</div><div class="stat-label">Projetos entregues</div></div>
+        <div class="stat-box orange"><div class="stat-num">98%</div><div class="stat-label">Satisfação</div></div>
+        <div class="stat-box orange"><div class="stat-num">3x</div><div class="stat-label">Mais rápido</div></div>
+        <div class="stat-box"><div class="stat-num">5★</div><div class="stat-label">Avaliações</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><span>★</span>Criação de Logo</div>
+    <div class="strip-item"><span>★</span>Posts para Redes Sociais</div>
+    <div class="strip-item"><span>★</span>Identidade Visual</div>
+    <div class="strip-item"><span>★</span>Branding Completo</div>
+    <div class="strip-item"><span>★</span>Design de Conteúdo</div>
+    <div class="strip-item"><span>★</span>Artes Digitais</div>
+    <div class="strip-item"><span>★</span>Criação de Logo</div>
+    <div class="strip-item"><span>★</span>Posts para Redes Sociais</div>
+    <div class="strip-item"><span>★</span>Identidade Visual</div>
+    <div class="strip-item"><span>★</span>Branding Completo</div>
+    <div class="strip-item"><span>★</span>Design de Conteúdo</div>
+    <div class="strip-item"><span>★</span>Artes Digitais</div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<div id="servicos">
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-tag">O que fazemos</div><h2 class="section-title">Nossos<br>serviços</h2></div>
+      <p class="section-desc">Do zero ao completo — cuidamos de tudo que sua marca precisa para brilhar online.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div><div class="service-icon">◈</div>
+        <div class="service-name">Criação de Logo</div>
+        <p class="service-desc">Logos únicos que traduzem a essência da sua marca. Do conceito ao arquivo final, em múltiplos formatos.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div><div class="service-icon">▦</div>
+        <div class="service-name">Posts & Stories</div>
+        <p class="service-desc">Artes para Instagram, Facebook e LinkedIn que geram engajamento e fortalecem sua presença digital.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div><div class="service-icon">◉</div>
+        <div class="service-name">Identidade Visual</div>
+        <p class="service-desc">Manual completo da sua marca: cores, tipografia, ícones e diretrizes para usar em qualquer situação.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESSO -->
+<div id="processo" class="process-section">
+  <div class="process-inner">
+    <div class="section-tag">Como trabalhamos</div>
+    <h2 class="section-title" style="color:white;">Processo<br>simples</h2>
+    <div class="process-steps">
+      <div class="process-step"><div class="step-num">01</div><div class="step-name">Briefing</div><p class="step-desc">Você conta sobre sua marca, público e objetivos. Quanto mais detalhes, melhor o resultado.</p></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-name">Conceito</div><p class="step-desc">Desenvolvemos as primeiras ideias e apresentamos opções de direção criativa para você escolher.</p></div>
+      <div class="process-step"><div class="step-num">03</div><div class="step-name">Refinamento</div><p class="step-desc">Ajustamos o caminho escolhido até chegar na versão que te represente com perfeição.</p></div>
+      <div class="process-step"><div class="step-num">04</div><div class="step-name">Entrega</div><p class="step-desc">Arquivos finais organizados, prontos para usar em qualquer plataforma, tamanho ou mídia.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFÓLIO -->
+<div id="portfolio">
+  <div class="section">
+    <div class="section-header">
+      <div><div class="section-tag">Trabalhos</div><h2 class="section-title">Portfólio</h2><h3>Solicite o Portfólio via WhatsApp.</h3></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FAIXA -->
+<div class="cta-section">
+  <div class="cta-bg">CRIE</div>
+  <div class="cta-inner">
+    <h2 class="cta-title">Pronto para<br>criar algo incrível?</h2>
+    <p class="cta-sub">Fale com a gente e receba um orçamento sem compromisso.</p>
+    <a href="https://wa.me/5581992943055" class="btn-white" target="_blank" data-wa>Falar no WhatsApp agora</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-stamp"><div class="footer-stamp-k">K</div><div class="footer-stamp-c">KC</div></div>
+        <p class="footer-tagline">Design com personalidade para marcas com atitude.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Serviços</div>
+        <a href="#">Criação de Logo</a><a href="#">Posts & Stories</a><a href="#">Identidade Visual</a>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Empresa</div>
+        <a href="#">Sobre nós</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Redes Sociais</div>
+        <a href="https://www.instagram.com/kriaturacriativa?igsh=MWdmbjF4YXQ5ZnJ3OQ==">Instagram</a><a href="https://www.behance.net/khaledklaus">Behance</a><a href="https://wa.me/5581992943055">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 KriaturaCriativa. Todos os direitos reservados.</div>
+      <div class="footer-strip">
+        <div class="footer-strip-dot"></div>
+        <div class="footer-strip-text">Logos · Design · Social Media</div>
+        <div class="footer-strip-dot"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-label">Fale conosco!</div>
+  <a href="https://wa.me/5581992943055" class="wa-btn" target="_blank" title="WhatsApp">
+    <div class="wa-pulse"></div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
